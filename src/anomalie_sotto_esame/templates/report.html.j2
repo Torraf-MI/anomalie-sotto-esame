@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anomalie sotto esame: quante strategie che battono il mercato sopravvivono</title>
+{% if plotly_inline %}<script>{{ plotly_inline | safe }}</script>{% else %}<script src="{{ plotly_cdn }}"></script>{% endif %}
+<style>
+  :root { --blu: #1f4e79; --grigio: #595959; --chiaro: #f2f5f9; }
+  body { font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: #222; max-width: 1080px;
+         margin: 0 auto; padding: 32px 16px 60px; line-height: 1.5; background: #fff; }
+  header { border-bottom: 3px solid var(--blu); padding-bottom: 12px; margin-bottom: 24px; }
+  h1 { color: var(--blu); margin: 0 0 4px; font-size: 1.7rem; }
+  h2 { color: var(--blu); font-size: 1.2rem; margin-top: 38px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { font-size: 1rem; margin: 22px 0 6px; }
+  .sub { color: var(--grigio); font-size: .92rem; }
+  .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+  .kpi div { background: var(--chiaro); border-radius: 8px; padding: 12px 14px; }
+  .kpi b { display: block; font-size: 1.25rem; color: var(--blu); }
+  .kpi span { font-size: .78rem; color: var(--grigio); text-transform: uppercase; letter-spacing: .03em; }
+  .kpi small { display: block; font-size: .8rem; color: var(--grigio); }
+  .esito { border-left: 5px solid #fab219; background: #fff8e8; padding: 12px 16px; border-radius: 4px; margin: 16px 0; }
+  .azione { border-left: 5px solid #1baf7a; background: #effaf5; padding: 12px 16px; border-radius: 4px; margin: 16px 0; }
+  .limiti { border-left: 5px solid #e34948; background: #fdf1f1; padding: 12px 16px; border-radius: 4px; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .84rem; margin: 10px 0; }
+  th, td { padding: 6px 9px; text-align: right; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+  th:first-child, td:first-child, td.sx, th.sx { text-align: left; }
+  th { background: var(--blu); color: #fff; font-weight: 600; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .scroll { overflow-x: auto; }
+  .grafico { margin: 14px 0; overflow: hidden; }
+  .note { font-size: .8rem; color: var(--grigio); background: var(--chiaro); padding: 12px 14px; border-radius: 6px; }
+  code { background: var(--chiaro); padding: 1px 4px; border-radius: 3px; font-size: .85rem; }
+  a { color: var(--blu); }
+  @media print { .grafico { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Anomalie sotto esame: quante strategie "che battono il mercato" sopravvivono?</h1>
+  <div class="sub">{{ v.n }} anomalie pubblicate (Open Source Asset Pricing, Stati Uniti, 1926-{{ ultimo_mese[:4] }}) e
+  {{ n_fattori }} fattori globali (Jensen, Kelly e Pedersen) negli Stati Uniti, in Europa e in Italia · report del
+  {{ oggi }}</div>
+</header>
+{% if data_note %}<p class="note">{{ data_note }}</p>{% endif %}
+
+<h2>Sintesi</h2>
+<div class="kpi">
+  {% for label, value, nota in kpi %}<div><span>{{ label }}</span><b>{{ value }}</b><small>{{ nota }}</small></div>{% endfor %}
+</div>
+<div class="azione">Delle {{ v.n }} anomalie pubblicate, {{ v.replicate }} si replicano nel campione dell'articolo
+originale, ma dopo la pubblicazione <b>rendono in media il {{ v.calo_dopo }} in meno</b> (da {{ v.media_campione }} a
+{{ v.media_dopo }} l'anno), esattamente come avevano trovato McLean e Pontiff. Restano significative, al lordo dei
+costi e con la correzione per test multipli, in {{ v.bh_dopo }}. <b>Al netto di costi di transazione stimati dal
+turnover ne sopravvivono {{ v.sopravvivono }}</b>: il costo per operazione che azzera il rendimento è, per l'anomalia
+mediana, lo {{ v.pareggio }}. In Europa {{ v.eu_rep }} dei {{ v.su_usa }} fattori significativi negli Stati Uniti si
+ritrovano; in Italia {{ v.it_rep }}, ma con circa 150 titoli per lato i test hanno una potenza media del
+{{ v.it_potenza }}: non vedere un effetto non vuol dire che non c'è.</div>
+
+<h2>1. Protocollo di valutazione (fissato prima dei risultati)</h2>
+<ul>
+  <li><b>Tre periodi per ogni anomalia americana.</b> Il campione dell'articolo originale (anni dichiarati dagli
+  autori), il periodo fuori campione ma prima della pubblicazione, e il periodo dopo l'anno di pubblicazione fino al
+  {{ ultimo_mese }}. Ogni portafoglio long-short è quello dell'articolo, ricostruito da Open Source Asset Pricing, con
+  il segno pubblicato.</li>
+  <li><b>Nel campione:</b> t-statistic classica (come negli articoli) contro la soglia 1,96 e la soglia 3 di Harvey,
+  Liu e Zhu (2016); Benjamini-Hochberg (FDR 5%) e Holm (errore familiare 5%) sulle {{ v.n }} anomalie; Sharpe ratio
+  deflazionato di Bailey e López de Prado (2014) con {{ v.n }} prove, almeno 95%.</li>
+  <li><b>Dopo la pubblicazione:</b> rendimento medio lordo e netto, test unilaterale (l'ipotesi è il segno
+  pubblicato) con Benjamini-Hochberg al 5% sulle {{ v.n }} anomalie. <b>Un'anomalia "sopravvive" se è significativa
+  così al netto dei costi.</b></li>
+  <li><b>Decadimento:</b> regressione di McLean e Pontiff (2016) del rendimento normalizzato (100 = media nel
+  campione) sugli indicatori "fuori campione" e "dopo la pubblicazione", errori standard per cluster di mese.</li>
+  <li><b>Costi:</b> turnover stimato dalla regola di ribilanciamento dell'articolo (7% al mese per i segnali annuali,
+  15% trimestrali, 25% mensili di bilancio, 40% mensili di prezzo, 90% per l'inversione di breve); costo per
+  operazione {{ costo_ew }} per i portafogli a
+  pesi uguali e {{ costo_vw }} per quelli pesati per
+  capitalizzazione; sensibilità da 0 a 1%.</li>
+  <li><b>Benchmark:</b> il mercato azionario. Un portafoglio che ogni mese detiene a pesi uguali tutte le anomalie già
+  pubblicate (quello che avrebbe fatto chi seguiva la letteratura) contro il mercato americano dal
+  {{ cfg.inizio_portafoglio }}: differenza degli Sharpe con bootstrap a blocchi di {{ cfg.blocco }} mesi.</li>
+  <li><b>Europa e Italia:</b> i 153 fattori JKP dal {{ v.inizio_estero }} (prima i fattori disponibili sono pochi),
+  t-statistic di Newey-West, Benjamini-Hochberg per area, replica dei fattori significativi negli Stati Uniti nello
+  stesso periodo, potenza dei test, decadimento dopo la pubblicazione per i fattori pubblicati dal
+  {{ cfg.inizio_estero[:4] | int + 5 }}.</li>
+</ul>
+
+<h2>2. L'imbuto</h2>
+<div class="grafico">{{ grafici.imbuto | safe }}</div>
+<div class="scroll"><table>
+  <tr><th>Passo</th><th>Anomalie</th><th>Quota</th></tr>
+  {% for r in imbuto %}<tr><td>{{ r.passo }}</td><td>{{ r.n }}</td><td>{{ r.quota }}</td></tr>{% endfor %}
+</table></div>
+<div class="esito">Con il solo criterio t &gt; 1,96 sul rendimento netto, senza correzione per test multipli, le
+anomalie "vive" sarebbero {{ v.sig_netto_semplice }}: è il numero che un singolo ricercatore troverebbe guardandone
+una per volta. Sopravvivono alla correzione: {{ v.sopravvissute or "nessuna" }}.</div>
+
+<h2>3. Nel campione originale: quale soglia?</h2>
+<div class="grafico">{{ grafici.soglie | safe }}</div>
+<div class="scroll"><table>
+  <tr><th>Soglia</th><th>Anomalie</th></tr>
+  {% for r in soglie %}<tr><td>{{ r.soglia }}</td><td>{{ r.n }}</td></tr>{% endfor %}
+</table></div>
+<p>La correzione di Benjamini-Hochberg è indulgente perché quasi tutte le anomalie pubblicate hanno p-value
+piccolissimi: le scoperte non pubblicate, quelle che non hanno funzionato, non si vedono. Lo Sharpe deflazionato
+lo dice in un altro modo: fra {{ v.n }} strategie senza alcun rendimento vero, con la dispersione osservata degli
+Sharpe, il migliore avrebbe uno Sharpe annuo di circa {{ dsr[0].soglia }}. Se le strategie davvero provate dai
+ricercatori fossero migliaia, la soglia salirebbe ancora:</p>
+<div class="scroll"><table>
+  <tr><th>Strategie provate</th><th>Sharpe annuo massimo atteso per caso</th><th>Anomalie con DSR ≥ 95%</th></tr>
+  {% for r in dsr %}<tr><td>{{ r.prove }}</td><td>{{ r.soglia }}</td><td>{{ r.n }}</td></tr>{% endfor %}
+</table></div>
+
+<h2>4. Dopo la pubblicazione</h2>
+<div class="grafico">{{ grafici.decadimento | safe }}</div>
+<div class="scroll"><table>
+  <tr><th>Rendimento normalizzato (McLean-Pontiff)</th><th>Coefficiente</th><th>Errore standard</th><th>t</th><th>p</th></tr>
+  {% for r in decadimento %}<tr><td>{{ r.voce }}</td><td>{{ r.coef }}</td><td>{{ r.se }}</td><td>{{ r.t }}</td><td>{{ r.p }}</td></tr>{% endfor %}
+</table></div>
+<p class="note">{{ oss_mp }} osservazioni mensili di {{ anomalie_mp }} anomalie con media positiva nel campione.
+McLean e Pontiff (2016), su 97 anomalie, avevano trovato −26% fuori campione e −58% dopo la pubblicazione.</p>
+<div class="grafico">{{ grafici.dispersione | safe }}</div>
+<h3>Per tipo di dato</h3>
+<div class="scroll"><table>
+  <tr><th>Tipo</th><th>Anomalie</th><th>Campione, annuo</th><th>Dopo, annuo</th><th>Calo</th><th>Dopo, netto</th><th>Sopravvivono</th></tr>
+  {% for r in per_tipo %}<tr><td>{{ r.tipo }}</td><td>{{ r.n }}</td><td>{{ r.campione }}</td><td>{{ r.dopo }}</td><td>{{ r.calo }}</td><td>{{ r.netto }}</td><td>{{ r.sopr }}</td></tr>{% endfor %}
+</table></div>
+
+<h2>5. I costi</h2>
+<div class="grafico">{{ grafici.costi | safe }}</div>
+<div class="scroll"><table>
+  <tr><th>Costo per operazione (pesi uguali; metà per pesi di capitalizzazione)</th><th>Sopravvivono (FDR 5%)</th><th>Rendimento netto medio annuo</th></tr>
+  {% for r in sensibilita %}<tr><td>{{ r.costo }}</td><td>{{ r.n }}</td><td>{{ r.media }}</td></tr>{% endfor %}
+</table></div>
+<div class="esito">Senza costi le anomalie significative dopo la pubblicazione sarebbero {{ v.sen_0 }}; con un costo
+dello 0,10% per operazione {{ v.sen_010 }}, con lo 0,25% {{ v.sen_025 }}. Le anomalie con gli Sharpe più alti sono
+quasi tutte segnali mensili di prezzo, analisti e opzioni: girano il portafoglio ogni mese e i costi se le mangiano.</div>
+
+<h2>6. Seguire la letteratura contro il mercato</h2>
+<div class="grafico">{{ grafici.portafoglio | safe }}</div>
+<div class="scroll"><table>
+  <tr><th>Dal {{ cfg.inizio_portafoglio }}</th><th>Media annua</th><th>t (Newey-West)</th><th>Sharpe annuo</th></tr>
+  {% for r in portafoglio %}<tr><td>{{ r.nome }}</td><td>{{ r.media }}</td><td>{{ r.t }}</td><td>{{ r.sharpe }}</td></tr>{% endfor %}
+</table></div>
+<p>Al lordo, lo Sharpe del portafoglio delle anomalie ({{ v.sr_lordo }}) supera quello del mercato
+({{ v.sr_mercato }}), ma la differenza non è significativa (p = {{ v.p_sr_lordo }}, bootstrap a blocchi). Al netto lo
+Sharpe scende a {{ v.sr_netto }} e il mercato vince (p = {{ v.p_sr_netto }}); l'alfa CAPM netto è {{ alfa_netto }}
+l'anno (t = {{ t_alfa_netto }}). Il portafoglio long-short non usa capitale, il mercato sì: il confronto è fra Sharpe,
+cioè fra rendimento per unità di rischio.</p>
+<div class="scroll"><table>
+  <tr><th>Decennio</th><th>Anomalie, lordo</th><th>Anomalie, netto</th><th>Mercato</th></tr>
+  {% for r in decenni %}<tr><td>{{ r.decennio }}</td><td>{{ r.lordo }}</td><td>{{ r.netto }}</td><td>{{ r.mercato }}</td></tr>{% endfor %}
+</table></div>
+
+<h2>7. Europa e Italia</h2>
+<div class="grafico">{{ grafici.aree | safe }}</div>
+<div class="scroll"><table>
+  <tr><th>Area, dal {{ v.inizio_estero }}</th><th>Fattori</th><th>Media annua</th><th>Positivi</th><th>t &gt; 1,96</th><th>FDR 5%</th><th>Replicano i significativi USA</th><th>Potenza media</th><th>Correlazione delle t con USA</th></tr>
+  {% for r in sintesi_aree %}<tr><td>{{ r.area }}</td><td>{{ r.fattori }}</td><td>{{ r.media }}</td><td>{{ r.positivi }}</td><td>{{ r.sig }}</td><td>{{ r.bh }}</td><td>{{ r.rep }}</td><td>{{ r.potenza }}</td><td>{{ r.corr }}</td></tr>{% endfor %}
+</table></div>
+<p class="note">Potenza media: probabilità che il test riconosca, con la volatilità e la lunghezza della serie dell'area,
+un rendimento pari a quello osservato negli Stati Uniti nello stesso periodo. "Europa" è la media di 15 paesi:
+più diversificata di un paese solo, quindi con t più alte a parità di rendimento.</p>
+<div class="grafico">{{ grafici.potenza | safe }}</div>
+<div class="esito">Per riconoscere un fattore con l'80% di probabilità, in Italia serve un premio di almeno
+{{ v.mde_it }} l'anno (mediana sui fattori), in Europa {{ v.mde_eu }}, negli Stati Uniti {{ v.mde_usa }}. Il fattore
+mediano negli Stati Uniti, nello stesso periodo, ha reso {{ v.media_usa_fattori }}: in Italia quasi nessun premio
+realistico è distinguibile dal rumore con 35 anni di dati.</div>
+<div class="grafico">{{ grafici.gruppi | safe }}</div>
+<h3>Decadimento dopo la pubblicazione, per area</h3>
+<div class="scroll"><table>
+  <tr><th>Area</th><th>Fattori pubblicati dal {{ cfg.inizio_estero[:4] | int + 5 }}</th><th>Media annua prima</th><th>Variazione dopo</th><th>t (cluster di mese)</th></tr>
+  {% for r in dec_aree %}<tr><td>{{ r.area }}</td><td>{{ r.fattori }}</td><td>{{ r.prima }}</td><td>{{ r.var }}</td><td>{{ r.t }}</td></tr>{% endfor %}
+</table></div>
+<div class="grafico">{{ grafici.mercati | safe }}</div>
+<div class="scroll"><table>
+  <tr><th>Area</th><th>Fattori, media annua</th><th>t</th><th>Mercato, media annua</th><th>Sharpe fattori</th><th>Sharpe mercato</th><th>Differenza</th><th>IC 95%</th><th>p</th></tr>
+  {% for r in mercati %}<tr><td>{{ r.area }}</td><td>{{ r.fattori }}</td><td>{{ r.t }}</td><td>{{ r.mercato }}</td><td>{{ r.sr_f }}</td><td>{{ r.sr_m }}</td><td>{{ r.diff }}</td><td>{{ r.ic }}</td><td>{{ r.p }}</td></tr>{% endfor %}
+</table></div>
+<h3>Fattori significativi in Italia (FDR 5%)</h3>
+<div class="scroll"><table>
+  <tr><th>Fattore</th><th class="sx">Nome</th><th class="sx">Gruppo</th><th>Media annua</th><th>t</th></tr>
+  {% for r in italia %}<tr><td><code>{{ r.fattore }}</code></td><td class="sx">{{ r.nome }}</td><td class="sx">{{ r.gruppo }}</td><td>{{ r.media }}</td><td>{{ r.t }}</td></tr>{% endfor %}
+</table></div>
+
+<h2>8. Cosa non funziona</h2>
+<div class="limiti"><ul>
+  <li><b>I costi sono stimati, non misurati.</b> Il turnover viene dalla regola di ribilanciamento, non dalle posizioni
+  vere, e il costo per operazione è fisso nel tempo, mentre gli spread sono scesi molto dopo il 2000. Il numero di
+  anomalie che sopravvivono passa da {{ v.sopravvivono }} a {{ v.sen_025 }} dimezzando i costi: è il punto più debole
+  del verdetto e per questo è mostrato per intero.</li>
+  <li><b>Pesi uguali.</b> L'87% dei portafogli OSAP replica l'articolo con pesi uguali, cioè con molti titoli piccoli e
+  poco liquidi: è fedele alla letteratura, ma non è quello che un gestore può comprare.</li>
+  <li><b>Il segnale di ogni anomalia è fisso.</b> Nessuno avrebbe tenuto tutte le anomalie a pesi uguali: un gestore
+  sceglie, combina e controlla i costi. Il portafoglio della sezione 6 è un riferimento ingenuo, non una strategia.</li>
+  <li><b>Lo Sharpe deflazionato dipende dal numero di prove</b>, che non si conosce: 212 è il minimo; la varianza degli
+  Sharpe è misurata sulle anomalie pubblicate, già selezionate.</li>
+  <li><b>Europa e Italia usano i fattori JKP, non le 212 anomalie</b>: i segnali sono 153 e costruiti in modo
+  uniforme, con pesi di capitalizzazione con tetto, in dollari e al lordo dei costi. Per l'Italia i titoli per lato
+  sono 100-250 e 35 anni di dati non bastano a distinguere un premio del 2-3% annuo dal rumore.</li>
+  <li><b>Anno di pubblicazione</b>: è quello della rivista; molti articoli circolavano come working paper anni prima,
+  quindi parte del calo attribuito alla pubblicazione è già nel periodo "fuori campione".</li>
+</ul></div>
+
+<h2>9. Le anomalie significative dopo la pubblicazione (al lordo, FDR 5%)</h2>
+<div class="scroll"><table>
+  <tr><th>Segnale</th><th class="sx">Articolo</th><th class="sx">Descrizione</th><th class="sx">Dato</th><th>Pesi</th><th>t campione</th><th>Media campione</th><th>t dopo</th><th>Media dopo</th><th>Netto</th><th>t netto</th><th>Turnover</th><th>Costo di pareggio</th></tr>
+  {% for r in migliori_dopo %}<tr><td><code>{{ r.segnale }}</code></td><td class="sx">{{ r.articolo }}</td><td class="sx">{{ r.descrizione }}</td><td class="sx">{{ r.tipo }}</td><td>{{ r.pesi }}</td><td>{{ r.t_campione }}</td><td>{{ r.media_campione }}</td><td>{{ r.t_dopo }}</td><td>{{ r.media_dopo }}</td><td>{{ r.netto }}</td><td>{{ r.t_netto }}</td><td>{{ r.turnover }}</td><td>{{ r.pareggio }}</td></tr>{% endfor %}
+</table></div>
+<h3>Le anomalie con Sharpe deflazionato ≥ 95% nel campione</h3>
+<div class="scroll"><table>
+  <tr><th>Segnale</th><th class="sx">Articolo</th><th class="sx">Dato</th><th>DSR</th><th>t campione</th><th>t dopo</th><th>Netto dopo</th><th>Turnover</th></tr>
+  {% for r in dsr_ok %}<tr><td><code>{{ r.segnale }}</code></td><td class="sx">{{ r.articolo }}</td><td class="sx">{{ r.tipo }}</td><td>{{ r.dsr }}</td><td>{{ r.t_campione }}</td><td>{{ r.t_dopo }}</td><td>{{ r.netto }}</td><td>{{ r.turnover }}</td></tr>{% endfor %}
+</table></div>
+
+<h2>10. Dati e controlli</h2>
+<p>Rendimenti mensili delle anomalie: Chen e Zimmermann, Open Source Asset Pricing, release 2026.10 (portafogli
+"original paper"). Fattori globali: Jensen, Kelly e Pedersen, Global Factor Data (licenza CC BY-NC 4.0), pesi per
+capitalizzazione con tetto. Fattori di Fama e French: Kenneth French Data Library. Copia congelata con checksum
+SHA-256 nel pacchetto. Controlli di coerenza fra le fonti (correlazioni mensili):</p>
+<div class="scroll"><table>
+  <tr><th>Area</th><th class="sx">Coppia</th><th>Correlazione</th></tr>
+  {% for r in controlli %}<tr><td>{{ r.area }}</td><td class="sx">{{ r.coppia }}</td><td>{{ r.corr }}</td></tr>{% endfor %}
+</table></div>
+<p class="note">Analisi statistica a scopo di studio. Rendimenti passati, non un consiglio di investimento.</p>
+</body>
+</html>

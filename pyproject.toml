@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anomalie-sotto-esame"
+version = "0.1.0"
+description = "Quante strategie azionarie pubblicate sopravvivono? 212 anomalie (Open Source Asset Pricing) fuori campione e dopo i costi, con test multipli, Sharpe deflazionato e decadimento di McLean-Pontiff; 153 fattori globali in Europa e in Italia"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Francesco Torraco" }]
+keywords = ["anomalie", "fattori", "asset pricing", "factor zoo", "deflated sharpe ratio", "false discovery rate", "McLean-Pontiff", "costi di transazione", "Italia", "Europa"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pandas>=2.2",
+    "plotly>=5.20",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+png = ["kaleido>=1.0"]
+aggiorna = ["pyarrow>=14", "openpyxl>=3.1"]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+anomalie-sotto-esame = "anomalie_sotto_esame.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+anomalie_sotto_esame = ["templates/*.j2", "dati_pubblici/*.csv", "dati_pubblici/*.csv.gz", "dati_pubblici/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::pytest.PytestCollectionWarning"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B905", "B023"]

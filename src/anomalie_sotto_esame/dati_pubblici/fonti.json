@@ -1,0 +1,69 @@
+{
+  "data_estrazione": "2026-12-24",
+  "osap": {
+    "fonte": "Chen, A. Y. e Zimmermann, T., Open Source Asset Pricing, release 2026.10, https://www.openassetpricing.com (copia su Hugging Face OpenSourceAP/CrossSection)",
+    "file": [
+      "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/main/Portfolios/Full%20Sets%20OP/PredictorLSretWide.parquet",
+      "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/main/SignalDoc.csv"
+    ],
+    "nota": "Portafogli long-short 'original paper' (Full Sets OP) delle anomalie con Cat.Signal = Predictor. Citare Chen e Zimmermann (2022), Critical Finance Review."
+  },
+  "jkp": {
+    "fonte": "Jensen, T. I., Kelly, B. e Pedersen, L. H., Global Factor Data, https://jkpfactors.com",
+    "file": [
+      "https://data.jkpfactors.com/public/%5B{paese}%5D_%5Ball_factors%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "https://data.jkpfactors.com/public/%5B{paese}%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "https://raw.githubusercontent.com/bkelly-lab/jkp-data/main/src/jkp/data/resources/factor_details.xlsx",
+      "https://raw.githubusercontent.com/bkelly-lab/ReplicationCrisis/master/GlobalFactors/Cluster%20Labels.csv"
+    ],
+    "paesi_europa": [
+      "aut",
+      "bel",
+      "dnk",
+      "fin",
+      "fra",
+      "deu",
+      "irl",
+      "ita",
+      "nor",
+      "nld",
+      "prt",
+      "gbr",
+      "esp",
+      "swe",
+      "che"
+    ],
+    "nota": "Fattori mensili, pesi per capitalizzazione con tetto, in dollari. Licenza CC BY-NC 4.0: citare Jensen, Kelly e Pedersen (2023), Journal of Finance."
+  },
+  "french": {
+    "fonte": "Kenneth R. French, Data Library, https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/",
+    "file": [
+      "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+      "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip",
+      "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Europe_5_Factors_CSV.zip",
+      "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Europe_Mom_Factor_CSV.zip"
+    ]
+  },
+  "file": {
+    "osap_rendimenti.csv.gz": {
+      "sha256": "1f7b6c3a12f8808a212c3bfa4d0f6c6869debe26082a038bf20d7d4b33b8ee23",
+      "byte": 544796
+    },
+    "osap_segnali.csv": {
+      "sha256": "dced18c8c8d143c7233931dcc16182f47049a8b8ea848bccf2b8fd37c0812b20",
+      "byte": 25181
+    },
+    "jkp_fattori.csv.gz": {
+      "sha256": "37deabd20932939d26c07e9274f5dead8968d9c018fd829b60f2a7c2607e8f6c",
+      "byte": 809834
+    },
+    "jkp_dettagli.csv": {
+      "sha256": "e00f7d9184784371f7496b2e10a425a55f9d4d0725d3508f61a179a997a4bc38",
+      "byte": 18045
+    },
+    "french.csv": {
+      "sha256": "2cfea206f0b3e592e36c44e2a51eef973e4fb98f31346a8ed44ab328b2ac43a3",
+      "byte": 59623
+    }
+  }
+}

@@ -1,0 +1,213 @@
+segnale,autori,anno,rivista,descrizione,inizio_campione,fine_campione,t_articolo,rendimento_articolo,tipo_dato,categoria,evidenza,pesi,ribilanciamento,quantile
+AM,Fama and French,1992,JF,Total assets to market,1963,1990,5.69,,Bilancio,valuation,clear,EW,12.0,
+AOP,Frankel and Lee,1998,JAE,Analyst Optimism,1975,1993,,0.275,Analisti,other,likely,EW,12.0,0.2
+AbnormalAccruals,Xie,2001,AR,Abnormal Accruals,1971,1992,8.43,0.916666667,Bilancio,accruals,clear,EW,12.0,0.1
+Accruals,Sloan,1996,AR,Accruals,1962,1991,4.71,0.866666667,Bilancio,accruals,clear,EW,12.0,0.1
+AccrualsBM,Bartov and Kim,2004,RFQA,Book-to-market and accruals,1980,1998,5.5,0.206,Bilancio,valuation,clear,EW,12.0,0.2
+Activism1,Cremers and Nair,2005,JF,Takeover vulnerability,1990,2001,3.13,0.9025,Fondi (13F),other,clear,VW,1.0,0.25
+Activism2,Cremers and Nair,2005,JF,Active shareholders,1990,2001,2.0,0.661666667,Fondi (13F),ownership,likely,VW,1.0,0.25
+AdExp,"Chan, Lakonishok and Sougiannis",2001,JF,Advertising Expense,1975,1996,,0.529166667,Bilancio,R&D,likely,EW,12.0,0.2
+AgeIPO,Ritter,1991,JF,IPO and age,1975,1987,,0.972222222,Eventi,other,likely,EW,1.0,0.2
+AnalystRevision,"Hawkins, Chamberlin, Daniel",1984,FAJ,EPS forecast revision,1975,1980,3.169151376,0.460583333,Analisti,earnings forecast,clear,EW,1.0,0.2
+AnalystValue,Frankel and Lee,1998,JAE,Analyst Value,1975,1993,,0.258333333,Analisti,valuation,likely,EW,12.0,0.2
+AnnouncementReturn,"Chan, Jegadeesh and Lakonishok",1996,JF,Earnings announcement return,1977,1992,9.25,,Prezzi,earnings event,clear,EW,1.0,
+AssetGrowth,"Cooper, Gulen and Schill",2008,JF,Asset growth,1968,2003,8.45,1.73,Bilancio,investment,clear,EW,12.0,0.1
+BM,Stattman,1980,Other,"Book to market, original (Stattman 1980)",1962,1976,,,Bilancio,valuation,clear,EW,12.0,0.1
+BMdec,Fama and French,1992,JF,Book to market using December ME,1963,1990,5.71,0.5,Bilancio,valuation,clear,EW,12.0,
+BPEBM,"Penman, Richardson and Tuna",2007,JAR,Leverage component of BM,1963,2001,4.1,,Bilancio,leverage,clear,EW,12.0,
+Beta,Fama and MacBeth,1973,JPE,CAPM beta,1929,1968,2.57,,Prezzi,risk,likely,EW,1.0,
+BetaFP,Frazzini and Pedersen,2014,JFE,Frazzini-Pedersen Beta,1929,2012,7.12,0.7,Prezzi,other,likely,EW,1.0,0.1
+BetaLiquidityPS,Pastor and Stambaugh,2003,JPE,Pastor-Stambaugh liquidity beta,1968,1999,2.54,0.533333333,Prezzi,liquidity,clear,VW,12.0,0.1
+BetaTailRisk,Kelly and Jiang,2014,RFS,Tail risk beta,1963,2010,2.48,0.33,Prezzi,risk,clear,EW,12.0,0.2
+BidAskSpread,Amihud and Mendelson,1986,JFE,Bid-ask spread,1961,1980,,,Scambi,liquidity,likely,EW,1.0,0.142857143
+BookLeverage,Fama and French,1992,JF,Book leverage (annual),1963,1990,5.34,,Bilancio,leverage,clear,EW,12.0,
+BrandInvest,"Belo, Lin and Vitorino",2014,RED,Brand capital investment,1975,2010,2.01,0.435,Bilancio,investment alt,likely,EW,12.0,0.2
+CBOperProf,Ball et al.,2016,JFE,Cash-based operating profitability,1963,2014,3.17,0.47,Bilancio,profitability,clear,VW,12.0,0.1
+CF,"Lakonishok, Shleifer, Vishny",1994,JF,Cash flow to market,1968,1990,3.379,0.658333333,Bilancio,valuation,clear,EW,12.0,0.1
+CPVolSpread,Bali and Hovakimian,2009,MS,Call minus Put Vol,1996,2004,4.2,1.045,Opzioni,optionrisk,clear,VW,1.0,0.2
+Cash,Palazzo,2012,JFE,Cash to assets,1972,2009,2.14,0.69,Bilancio,asset composition,clear,EW,1.0,0.1
+CashProd,Chandrashekar and Rao,2009,WP,Cash Productivity,1963,2003,3.6,,Bilancio,profitability alt,clear,EW,1.0,
+ChAssetTurnover,Soliman,2008,AR,Change in Asset Turnover,1984,2002,5.12,,Bilancio,sales growth,clear,EW,12.0,
+ChEQ,Lockwood and Prombutr,2010,JFR,Growth in book equity,1964,2007,5.38,0.8,Bilancio,investment,clear,EW,12.0,0.2
+ChForecastAccrual,Barth and Hutton,2004,RAS,Change in Forecast and Accrual,1981,1996,,2.375,Analisti,earnings forecast,clear,EW,12.0,
+ChInv,Thomas and Zhang,2002,RAS,Inventory Growth,1970,1997,,0.949166667,Bilancio,investment alt,clear,EW,12.0,0.1
+ChInvIA,Abarbanell and Bushee,1998,AR,Change in capital inv (ind adj),1974,1988,2.914,,Bilancio,investment growth,clear,EW,12.0,
+ChNAnalyst,Scherbina,2008,ROF,Decline in Analyst Coverage,1982,2005,3.34,0.46,Analisti,earnings event,clear,VW,1.0,
+ChNNCOA,Soliman,2008,AR,Change in Net Noncurrent Op Assets,1984,2002,5.26,,Bilancio,investment alt,clear,EW,12.0,
+ChNWC,Soliman,2008,AR,Change in Net Working Capital,1984,2002,4.61,,Bilancio,investment alt,clear,EW,12.0,
+ChTax,Thomas and Zhang,2011,JAR,Change in Taxes,1977,2006,11.26,1.3,Bilancio,other,clear,EW,3.0,0.1
+ChangeInRecommendation,Jegadeesh et al.,2004,JF,Change in recommendation,1985,1998,,0.225,Analisti,recommendation,clear,EW,1.0,0.2
+CitationsRD,"Hirschleifer, Hsu and Li",2013,JFE,Citations to RD expenses,1982,2008,2.6,0.26,Altro,profitability alt,clear,VW,12.0,
+CompEquIss,Daniel and Titman,2006,JF,Composite equity issuance,1968,2003,4.39,,Bilancio,external financing,clear,EW,1.0,
+CompositeDebtIssuance,"Lyandres, Sun and Zhang",2008,RFS,Composite debt issuance,1970,2005,8.59,0.523,Bilancio,external financing,clear,EW,12.0,0.333333333
+ConsRecomm,Barber et al.,2001,JF,Consensus Recommendation,1985,1997,3.197,0.79,Analisti,recommendation,likely,VW,1.0,0.2
+ConvDebt,Valta,2016,JFQA,Convertible debt indicator,1985,2012,4.5,,Bilancio,external financing,clear,EW,1.0,
+CoskewACX,"Ang, Chen and Xing",2006,RFS,Coskewness using daily returns,1963,2001,2.76,0.28,Prezzi,risk,clear,EW,1.0,0.2
+Coskewness,Harvey and Siddique,2000,JF,Coskewness,1964,1993,1.96,0.3,Prezzi,risk,likely,VW,1.0,0.3
+CredRatDG,Dichev and Piotroski,2001,JF,Credit Rating Downgrade,1986,1998,11.04,1.316666667,Analisti,other,clear,EW,1.0,
+CustomerMomentum,Cohen and Frazzini,2008,JF,Customer momentum,1980,2004,3.79,1.578,Altro,lead lag,clear,VW,1.0,0.2
+DebtIssuance,Spiess and Affleck-Graves,1999,JFE,Debt Issuance,1975,1989,2.19,0.29,Bilancio,external financing,likely,EW,1.0,
+DelBreadth,"Chen, Hong and Stein",2002,JFE,Breadth of ownership,1979,1998,3.96,0.673333333,Fondi (13F),ownership,clear,EW,3.0,0.1
+DelCOA,Richardson et al.,2005,JAE,Change in current operating assets,1962,2001,8.71,,Bilancio,investment alt,clear,EW,12.0,
+DelCOL,Richardson et al.,2005,JAE,Change in current operating liabilities,1962,2001,4.49,,Bilancio,external financing,clear,EW,12.0,
+DelDRC,Prakash and Sinha,2013,CAR,Deferred Revenue,2002,2007,3.59,,Bilancio,investment alt,likely,EW,1.0,
+DelEqu,Richardson et al.,2005,JAE,Change in equity to assets,1963,2001,6.25,,Bilancio,investment,clear,EW,12.0,
+DelFINL,Richardson et al.,2005,JAE,Change in financial liabilities,1962,2001,8.01,,Bilancio,external financing,clear,EW,12.0,
+DelLTI,Richardson et al.,2005,JAE,Change in long-term investment,1962,2001,3.38,,Bilancio,investment,clear,EW,12.0,
+DelNetFin,Richardson et al.,2005,JAE,Change in net financial assets,1962,2001,5.85,,Bilancio,investment alt,clear,EW,12.0,
+DivInit,"Michaely, Thaler and Womack",1995,JF,Dividend Initiation,1964,1988,3.37,0.625,Eventi,payout indicator,clear,EW,1.0,
+DivOmit,"Michaely, Thaler and Womack",1995,JF,Dividend Omission,1964,1988,6.33,0.916666667,Eventi,payout indicator,clear,EW,1.0,
+DivSeason,Hartzmark and Salomon,2013,JFE,Dividend seasonality,1927,2011,16.19363096,0.36,Eventi,payout indicator,clear,EW,1.0,
+DivYieldST,Litzenberger and Ramaswamy,1979,JFE,Predicted div yield next month,1936,1977,6.3,,Bilancio,valuation,clear,EW,,
+DolVol,"Brennan, Chordia, Subra",1998,JFE,Past trading volume,1966,1995,2.86,,Scambi,volume,clear,EW,1.0,
+DownRecomm,Barber et al.,2001,JF,Down forecast EPS,1985,1997,,,Analisti,earnings forecast,likely,EW,1.0,
+EBM,"Penman, Richardson and Tuna",2007,JAR,Enterprise component of BM,1963,2001,3.0,0.12,Bilancio,valuation,clear,EW,12.0,0.1
+EP,Basu,1977,JF,Earnings-to-Price Ratio,1957,1971,,0.58,Bilancio,valuation,clear,EW,1.0,0.2
+EarnSupBig,Hou,2007,RFS,Earnings surprise of big firms,1972,2001,8.91,,Bilancio,lead lag,clear,EW,1.0,
+EarningsConsistency,Alwathainani,2009,BAR,Earnings consistency,1971,2002,2.67,0.360833333,Bilancio,earnings growth,clear,EW,12.0,
+EarningsForecastDisparity,Da and Warachka,2011,JFE,Long-vs-short EPS forecasts,1983,2006,5.08,0.48,Analisti,earnings forecast,clear,EW,1.0,0.2
+EarningsStreak,Loh and Warachka,2012,MS,Earnings surprise streak,1987,2009,9.51,0.957,Bilancio,earnings growth,clear,EW,1.0,0.2
+EarningsSurprise,"Foster, Olsen and Shevlin",1984,AR,Earnings Surprise,1974,1981,,2.975,Bilancio,earnings growth,clear,EW,1.0,0.1
+EntMult,Loughran and Wellman,2011,JFQA,Enterprise Multiple,1963,2009,6.54,0.95,Bilancio,valuation,clear,EW,12.0,0.1
+EquityDuration,"Dechow, Sloan and Soliman",2004,RAS,Equity Duration,1962,1998,4.368488219,0.5,Bilancio,valuation,clear,VW,12.0,0.2
+ExchSwitch,Dharan and Ikenberry,1995,JF,Exchange Switch,1962,1990,3.61,0.455,Eventi,other,clear,EW,1.0,
+ExclExp,"Doyle, Lundholm and Soliman",2003,RAS,Excluded Expenses,1988,1999,6.78,,Analisti,composite accounting,clear,EW,12.0,
+FEPS,"Cen, Wei, and Zhang",2006,WP,Analyst earnings per share,1983,2002,2.66,1.199,Analisti,profitability,clear,EW,1.0,0.1
+FR,Franzoni and Marin,2006,JF,Pension Funding Status,1980,2002,,0.4875,Bilancio,composite accounting,likely,EW,12.0,0.1
+FirmAge,Barry and Brown,1984,JFE,Firm age based on CRSP,1931,1980,2.48,,Altro,info proxy,likely,EW,1.0,
+FirmAgeMom,Zhang,2006,JF,Firm Age - Momentum,1983,2001,7.21,2.9,Prezzi,momentum,clear,EW,1.0,0.2
+ForecastDispersion,"Diether, Malloy and Scherbina",2002,JF,EPS Forecast Dispersion,1976,2000,2.88,0.79,Analisti,volatility,clear,EW,1.0,0.2
+Frontier,Nguyen and Swanson,2009,JFQA,Efficient frontier index,1980,2003,4.863206041,0.96,Bilancio,valuation,clear,EW,12.0,0.1
+GP,Novy-Marx,2013,JFE,gross profits / total assets,1963,2010,2.49,0.31,Bilancio,profitability,clear,VW,12.0,0.2
+Governance,"Gompers, Ishii and Metrick",2003,QJE,Governance Index,1990,1999,2.769230769,0.72,Altro,other,clear,VW,1.0,
+GrAdExp,Lou,2014,RFS,Growth in advertising expenses,1974,2010,3.54,0.58,Bilancio,investment alt,clear,EW,1.0,0.1
+GrLTNOA,"Fairfield, Whisenant and Yohn",2003,AR,Growth in long term operating assets,1964,1993,,0.61,Bilancio,investment,likely,EW,12.0,0.1
+GrSaleToGrInv,Abarbanell and Bushee,1998,AR,Sales growth over inventory growth,1974,1988,2.372,,Bilancio,sales growth,likely,EW,12.0,
+GrSaleToGrOverhead,Abarbanell and Bushee,1998,AR,Sales growth over overhead growth,1974,1988,2.069,,Bilancio,sales growth,likely,EW,12.0,
+Herf,Hou and Robinson,2006,JF,Industry concentration (sales),1963,2001,2.14,0.26,Altro,other,clear,EW,1.0,0.2
+HerfAsset,Hou and Robinson,2006,JF,Industry concentration (assets),1963,2001,2.12,0.2,Altro,other,likely,EW,1.0,0.2
+HerfBE,Hou and Robinson,2006,JF,Industry concentration (equity),1963,2001,2.52,0.24,Altro,other,clear,EW,1.0,0.2
+High52,George and Hwang,2004,JF,52 week high,1963,2001,2.0,0.45,Prezzi,momentum,likely,EW,6.0,0.3
+IO_ShortInterest,Asquith Pathak and Ritter,2005,JFE,Inst own among high short interest,1980,2002,,0.98,Fondi (13F),ownership,likely,EW,1.0,0.33
+IdioVol3F,Ang et al.,2006,JF,Idiosyncratic risk (3 factor),1963,2000,3.1,1.06,Prezzi,volatility,clear,VW,1.0,0.2
+IdioVolAHT,"Ali, Hwang, and Trombley",2003,JFE,Idiosyncratic risk (AHT),1976,1997,2.699,,Prezzi,volatility,clear,VW,36.0,
+Illiquidity,Amihud,2002,JFM,Amihud's illiquidity,1964,1997,6.6,,Scambi,liquidity,clear,EW,12.0,
+IndIPO,Ritter,1991,JF,Initial Public Offerings,1975,1987,3.97,0.8525,Eventi,external financing,clear,EW,1.0,
+IndMom,Grinblatt and Moskowitz,1999,JF,Industry Momentum,1963,1995,4.65,0.43,Prezzi,momentum,clear,EW,6.0,0.3
+IndRetBig,Hou,2007,RFS,Industry return of big firms,1972,2001,11.0,,Prezzi,lead lag,clear,EW,1.0,
+IntMom,Novy-Marx,2012,JFE,Intermediate Momentum,1927,2010,5.79,1.2,Prezzi,momentum,clear,VW,1.0,0.1
+IntanBM,Daniel and Titman,2006,JF,Intangible return using BM,1968,2003,3.99,,Bilancio,long term reversal,clear,EW,1.0,
+IntanCFP,Daniel and Titman,2006,JF,Intangible return using CFtoP,1968,2003,4.89,,Bilancio,long term reversal,clear,EW,1.0,
+IntanEP,Daniel and Titman,2006,JF,Intangible return using EP,1968,2003,4.64,,Bilancio,long term reversal,clear,EW,12.0,
+IntanSP,Daniel and Titman,2006,JF,Intangible return using Sale2P,1968,2003,4.24,,Bilancio,long term reversal,clear,EW,12.0,
+InvGrowth,Belo and Lin,2012,RFS,Inventory Growth,1965,2009,6.64,0.89,Bilancio,profitability,clear,EW,12.0,0.1
+InvestPPEInv,"Lyandres, Sun and Zhang",2008,RFS,change in ppe and inv/assets,1970,2005,7.13,0.57,Bilancio,investment,clear,EW,1.0,0.3
+Investment,"Titman, Wei and Xie",2004,JFQA,Investment to revenue,1973,1996,2.86,0.168333333,Bilancio,investment,clear,VW,12.0,0.2
+LRreversal,De Bondt and Thaler,1985,JF,Long-run reversal,1929,1982,3.29,0.105,Prezzi,long term reversal,clear,EW,1.0,
+Leverage,Bhandari,1988,JF,Market leverage,1952,1981,3.93,,Bilancio,leverage,clear,EW,12.0,
+MRreversal,De Bondt and Thaler,1985,JF,Medium-run reversal,1933,1980,,0.75,Prezzi,long term reversal,likely,EW,12.0,0.2
+MS,Mohanram,2005,RAS,Mohanram G-score,1978,2001,9.14,1.575,Bilancio,composite accounting,clear,EW,1.0,
+MaxRet,"Bali, Cakici, and Whitelaw",2011,JFE,Maximum return over month,1962,2005,2.83,1.03,Prezzi,volatility,clear,VW,1.0,0.1
+MeanRankRevGrowth,"Lakonishok, Shleifer, Vishny",1994,JF,Revenue Growth Rank,1968,1990,,,Bilancio,sales growth,clear,EW,12.0,0.2
+Mom12m,Jegadeesh and Titman,1993,JF,Momentum (12 month),1964,1989,3.74,1.31,Prezzi,momentum,clear,EW,3.0,0.1
+Mom12mOffSeason,Heston and Sadka,2008,JFE,Momentum without the seasonal part,1965,2002,4.2,1.17,Prezzi,other,clear,EW,1.0,0.1
+Mom6m,Jegadeesh and Titman,1993,JF,Momentum (6 month),1964,1989,2.44,0.84,Prezzi,momentum,clear,EW,3.0,0.1
+Mom6mJunk,Avramov et al,2007,JF,Junk Stock Momentum,1985,2003,4.29,2.12,Prezzi,momentum,clear,EW,1.0,0.1
+MomOffSeason,Heston and Sadka,2008,JFE,Off season long-term reversal,1965,2002,5.6,1.25,Prezzi,other,clear,EW,1.0,0.1
+MomOffSeason06YrPlus,Heston and Sadka,2008,JFE,Off season reversal years 6 to 10,1965,2002,4.62,0.55,Prezzi,other,clear,EW,1.0,0.1
+MomOffSeason11YrPlus,Heston and Sadka,2008,JFE,Off season reversal years 11 to 15,1965,2002,1.77,0.19,Prezzi,other,likely,EW,1.0,0.1
+MomOffSeason16YrPlus,Heston and Sadka,2008,JFE,Off season reversal years 16 to 20,1965,2002,3.35,0.39,Prezzi,other,clear,EW,1.0,0.1
+MomRev,Chan and Ko,2006,JOIM,Momentum and LT Reversal,1965,2001,4.29,0.48,Prezzi,momentum,clear,EW,3.0,
+MomSeason,Heston and Sadka,2008,JFE,Return seasonality years 2 to 5,1965,2002,5.35,0.67,Prezzi,other,clear,EW,1.0,0.1
+MomSeason06YrPlus,Heston and Sadka,2008,JFE,Return seasonality years 6 to 10,1965,2002,6.15,0.68,Prezzi,other,clear,EW,1.0,0.1
+MomSeason11YrPlus,Heston and Sadka,2008,JFE,Return seasonality years 11 to 15,1965,2002,6.43,0.66,Prezzi,other,clear,EW,1.0,0.1
+MomSeason16YrPlus,Heston and Sadka,2008,JFE,Return seasonality years 16 to 20,1965,2002,4.58,0.52,Prezzi,other,clear,EW,1.0,0.1
+MomSeasonShort,Heston and Sadka,2008,JFE,Return seasonality last year,1965,2002,7.6,1.15,Prezzi,other,clear,EW,1.0,0.1
+MomVol,Lee and Swaminathan,2000,JF,Momentum in high volume stocks,1965,1995,5.78,1.55,Prezzi,momentum,clear,EW,3.0,0.2
+NOA,Hirshleifer et al.,2004,JAE,Net Operating Assets,1964,2002,8.45,1.48,Bilancio,asset composition,clear,EW,1.0,0.1
+NetDebtFinance,"Bradshaw, Richardson, Sloan",2006,JAE,Net debt financing,1971,2000,6.91,0.675,Bilancio,external financing,clear,EW,12.0,0.1
+NetDebtPrice,"Penman, Richardson and Tuna",2007,JAR,Net debt to price,1963,2001,2.34,0.658333333,Bilancio,leverage,clear,EW,12.0,0.2
+NetEquityFinance,"Bradshaw, Richardson, Sloan",2006,JAE,Net equity financing,1971,2000,3.82,0.93,Bilancio,external financing,clear,EW,12.0,0.1
+NetPayoutYield,Boudoukh et al.,2007,JF,Net Payout Yield,1984,2003,,0.73,Bilancio,valuation,clear,EW,12.0,0.1
+NumEarnIncrease,Loh and Warachka,2012,MS,Earnings streak length,1987,2009,,,Bilancio,earnings growth,likely,EW,1.0,0.2
+OPLeverage,Novy-Marx,2011,ROF,Operating leverage,1963,2008,3.38,0.51,Bilancio,other,clear,EW,12.0,0.2
+OScore,Dichev,1998,JF,O Score,1981,1995,3.36,1.17,Bilancio,default risk,clear,EW,1.0,
+OperProf,Fama and French,2006,JFE,operating profits / book equity,1977,2003,2.55,,Bilancio,profitability,likely,EW,12.0,
+OperProfRD,Ball et al.,2016,JFE,Operating profitability R&D adjusted,1963,2014,1.84,0.29,Bilancio,profitability,likely,VW,12.0,0.1
+OptionVolume1,Johnson and So,2012,JFE,Option to stock volume,1996,2010,3.45,0.916,Opzioni,volume,clear,EW,1.0,0.2
+OptionVolume2,Johnson and So,2012,JFE,Option volume to average,1996,2010,2.45,0.516,Opzioni,volume,likely,EW,1.0,0.2
+OrderBacklog,"Rajgopal, Shevlin, Venkatachalam",2003,RAS,Order backlog,1981,1999,2.38,,Bilancio,sales growth,clear,EW,12.0,
+OrderBacklogChg,Baik and Ahn,2007,Other,Change in order backlog,1971,1999,,1.1675,Bilancio,accruals,clear,EW,12.0,0.1
+OrgCap,Eisfeldt and Papanikolaou,2013,JF,Organizational capital,1970,2008,2.85,0.385833333,Bilancio,R&D,clear,VW,12.0,0.2
+PS,Piotroski,2000,JAR,Piotroski F-score,1976,1996,5.594,1.958333333,Bilancio,composite accounting,clear,VW,1.0,0.1
+PatentsRD,"Hirschleifer, Hsu and Li",2013,JFE,Patents to RD expenses,1982,2008,4.13,0.41,Altro,profitability alt,clear,VW,12.0,
+PayoutYield,Boudoukh et al.,2007,JF,Payout Yield,1984,2003,,0.52,Bilancio,valuation,clear,EW,12.0,0.1
+PctAcc,"Hafzalla, Lundholm, Van Winkle",2011,AR,Percent Operating Accruals,1989,2008,3.29,0.97,Bilancio,accruals,clear,EW,12.0,0.1
+PctTotAcc,"Hafzalla, Lundholm, Van Winkle",2011,AR,Percent Total Accruals,1989,2008,3.29,0.71,Bilancio,accruals,clear,EW,12.0,0.1
+PredictedFE,Frankel and Lee,1998,JAE,Predicted Analyst forecast error,1979,1993,,,Bilancio,earnings forecast,likely,EW,12.0,
+Price,Blume and Husic,1973,JF,Price,1932,1971,2.9,,Prezzi,other,clear,EW,1.0,
+PriceDelayRsq,Hou and Moskowitz,2005,RFS,Price delay r square,1964,2001,3.4,0.31,Prezzi,lead lag,clear,EW,12.0,0.1
+PriceDelaySlope,Hou and Moskowitz,2005,RFS,Price delay coeff,1964,2001,7.7,1.21,Prezzi,lead lag,likely,EW,12.0,0.1
+PriceDelayTstat,Hou and Moskowitz,2005,RFS,Price delay SE adjusted,1964,2001,7.39,1.1,Prezzi,lead lag,likely,EW,12.0,0.1
+ProbInformedTrading,"Easley, Hvidkjaer and O'Hara",2002,JF,Probability of Informed Trading,1984,1998,2.496,,Scambi,liquidity,likely,EW,1.0,0.2
+RD,"Chan, Lakonishok and Sougiannis",2001,JF,R&D over market cap,1975,1995,,0.8875,Bilancio,R&D,clear,EW,12.0,0.2
+RDAbility,"Cohen, Diether and Malloy",2013,RFS,R&D ability,1980,2009,2.61,1.35,Bilancio,other,clear,EW,1.0,0.2
+RDIPO,"Gou, Lev and Shi",2006,JBFA,IPO and no R&D spending,1980,1995,2.68,0.76,Eventi,R&D,clear,EW,1.0,
+RDS,Landsman et al.,2011,AR,Real dirty surplus,1976,2003,5.84,0.333333333,Bilancio,composite accounting,clear,EW,12.0,0.333333333
+RDcap,Li,2011,RFS,R&D capital-to-assets,1980,2007,2.64,0.69,Bilancio,asset composition,clear,VW,12.0,0.5
+REV6,"Chan, Jegadeesh and Lakonishok",1996,JF,Earnings forecast revisions,1977,1992,4.07,,Analisti,earnings forecast,clear,EW,1.0,
+RIO_Disp,Nagel,2005,JFE,Inst Own and Forecast Dispersion,1980,2003,2.47,0.54,Fondi (13F),short sale constraints,clear,EW,1.0,
+RIO_MB,Nagel,2005,JFE,Inst Own and Market to Book,1980,2003,4.91,1.07,Fondi (13F),short sale constraints,clear,EW,1.0,
+RIO_Turnover,Nagel,2005,JFE,Inst Own and Turnover,1980,2003,2.71,0.92,Fondi (13F),short sale constraints,clear,EW,1.0,
+RIO_Volatility,Nagel,2005,JFE,Inst Own and Idio Vol,1980,2003,4.38,1.07,Fondi (13F),short sale constraints,clear,EW,1.0,
+RIVolSpread,Bali and Hovakimian,2009,MS,Realized minus Implied Vol,1996,2004,2.9,0.732,Opzioni,optionrisk,clear,VW,1.0,0.2
+RealizedVol,Ang et al.,2006,JF,Realized (Total) Volatility,1963,2000,2.86,0.97,Prezzi,volatility,clear,VW,1.0,0.2
+Recomm_ShortInterest,"Drake, Rees and Swanson",2011,AR,Analyst Recommendations and Short-Interest,1994,2006,4.09,1.11,Analisti,recommendation,clear,EW,1.0,
+ResidualMomentum,"Blitz, Huij and Martens",2011,JEmpFin,Momentum based on FF3 residuals,1930,2009,8.218550486,0.933333333,Prezzi,momentum,clear,EW,1.0,0.1
+ReturnSkew,"Bali, Engle and Murray",2015,Book,Return skewness,1963,2012,4.01,0.47,Prezzi,risk,clear,EW,1.0,0.2
+ReturnSkew3F,"Bali, Engle and Murray",2015,Book,Idiosyncratic skewness (3F model),1963,2012,4.35,0.45,Prezzi,risk,clear,EW,1.0,0.2
+RevenueSurprise,Jegadeesh and Livnat,2006,JAE,Revenue Surprise,1987,2003,,,Bilancio,sales growth,clear,EW,1.0,0.2
+RoE,Haugen and Baker,1996,JFE,net income / book equity,1979,1993,4.5,,Bilancio,profitability,likely,EW,12.0,0.2
+SP,"Barbee, Mukherji and Raines",1996,FAJ,Sales-to-price,1979,1991,2.52,,Bilancio,valuation,likely,EW,12.0,
+STreversal,Jegadeesh,1990,JF,Short term reversal,1934,1987,12.44,1.99,Prezzi,short-term reversal,clear,EW,1.0,0.1
+ShareIss1Y,Pontiff and Woodgate,2008,JF,Share issuance (1 year),1970,2003,7.08,,Bilancio,external financing,clear,EW,12.0,
+ShareIss5Y,Daniel and Titman,2006,JF,Share issuance (5 year),1968,2003,4.39,,Bilancio,external financing,clear,EW,12.0,
+ShareRepurchase,"Ikenberry, Lakonishok, Vermaelen",1995,JFE,Share repurchases,1980,1990,1.852179859,0.17,Bilancio,payout indicator,likely,EW,12.0,
+ShareVol,"Datar, Naik and Radcliffe",1998,JFM,Share Volume,1962,1991,8.86,,Scambi,volume,clear,EW,12.0,
+ShortInterest,Dechow et al.,2001,JFE,Short Interest,1976,1993,,0.35,Scambi,short sale constraints,likely,EW,1.0,0.2
+Size,Banz,1981,JFE,Size,1926,1975,3.07,1.01,Prezzi,size,clear,EW,12.0,0.5
+SmileSlope,Yan,2011,JFE,Put volatility minus call volatility,1996,2005,8.168,1.8,Opzioni,optionrisk,clear,EW,1.0,0.2
+Spinoff,"Cusatis, Miles and Woolridge",1993,JFE,Spinoffs,1965,1988,2.43,2.083333333,Eventi,other,likely,VW,1.0,
+SurpriseRD,"Eberhart, Maxwell and Siddique",2004,JF,Unexpected R&D increase,1974,2001,3.540083799,0.294,Bilancio,R&D,clear,EW,1.0,
+Tax,Lev and Nissim,2004,AR,Taxable income to income,1973,2000,3.851,,Bilancio,other,clear,EW,12.0,
+TotalAccruals,Richardson et al.,2005,JAE,Total accruals,1962,2001,6.38,,Bilancio,investment alt,clear,EW,12.0,
+TrendFactor,"Han, Zhou, Zhu",2016,JFE,Trend Factor,1930,2014,15.0,1.63,Prezzi,momentum,clear,EW,1.0,0.2
+UpRecomm,Barber et al.,2001,JF,Up Forecast,1985,1997,,,Analisti,earnings forecast,likely,EW,1.0,
+VarCF,Haugen and Baker,1996,JFE,Cash-flow  to price variance,1979,1993,2.5,,Bilancio,cash flow risk,likely,EW,12.0,0.2
+VolMkt,Haugen and Baker,1996,JFE,Volume to market equity,1979,1993,4.0,,Scambi,volume,likely,EW,12.0,0.2
+VolSD,"Chordia, Subra, Anshuman",2001,JFE,Volume Variance,1966,1995,3.56,,Scambi,liquidity,clear,EW,1.0,
+VolumeTrend,Haugen and Baker,1996,JFE,Volume Trend,1979,1993,3.0,,Scambi,volume,likely,EW,12.0,0.2
+XFIN,"Bradshaw, Richardson, Sloan",2006,JAE,Net external financing,1971,2000,5.7,1.29,Bilancio,external financing,clear,EW,12.0,0.1
+betaVIX,Ang et al.,2006,JF,Systematic volatility,1986,2000,3.9,1.04,Prezzi,volatility,clear,VW,1.0,0.2
+cfp,"Desai, Rajgopal, Venkatachalam",2004,AR,Operating Cash flows to price,1973,1997,2.77,1.275,Bilancio,valuation,clear,EW,12.0,0.2
+dCPVolSpread,"An, Ang, Bali, Cakici",2014,JF,Change in put vol minus change in call vol,1996,2011,6.77,1.68,Opzioni,informed trading,clear,EW,1.0,0.1
+dNoa,"Hirshleifer, Hou, Teoh, Zhang",2004,JAE,change in net operating assets,1964,2002,8.85,,Bilancio,investment,clear,EW,1.0,
+dVolCall,"An, Ang, Bali, Cakici",2014,JF,Change in call vol,1996,2011,3.45,1.09,Opzioni,informed trading,clear,EW,1.0,0.1
+dVolPut,"An, Ang, Bali, Cakici",2014,JF,Change in put vol,1996,2011,2.03,0.42,Opzioni,informed trading,likely,EW,1.0,0.1
+fgr5yrLag,La Porta,1996,JF,Long-term EPS forecast,1983,1990,4.9,,Analisti,earnings forecast,clear,EW,3.0,
+grcapx,Anderson and Garcia-Feijoo,2006,JF,Change in capex (two years),1976,1999,5.05,0.57,Bilancio,investment growth,clear,EW,12.0,0.2
+grcapx3y,Anderson and Garcia-Feijoo,2006,JF,Change in capex (three years),1976,1999,4.71,0.6,Bilancio,investment growth,clear,EW,12.0,0.2
+hire,"Bazdresch, Belo and Lin",2014,JPE,Employment growth,1965,2010,5.78,0.87,Altro,investment alt,clear,EW,12.0,0.2
+iomom_cust,Menzly and Ozbas,2010,JF,Customers momentum,1986,2005,4.11,,Altro,lead lag,likely,EW,1.0,
+iomom_supp,Menzly and Ozbas,2010,JF,Suppliers momentum,1986,2005,5.03,,Altro,lead lag,likely,EW,1.0,
+realestate,Tuzel,2010,RFS,Real estate holdings,1971,2005,1.8,0.244166667,Bilancio,asset composition,likely,VW,12.0,0.2
+retConglomerate,Cohen and Lou,2012,JFE,Conglomerate return,1977,2009,5.51,1.18,Prezzi,lead lag,clear,EW,1.0,0.1
+roaq,"Balakrishnan, Bartov and Faurel",2010,JAE,Return on assets (qtrly),1976,2005,6.45,0.841666667,Bilancio,profitability,clear,EW,1.0,0.1
+sfe,"Elgers, Lo and Pfeiffer",2001,AR,Earnings Forecast to price,1982,1998,4.99,1.466666667,Analisti,valuation,clear,EW,12.0,0.1
+sinAlgo,Hong and Kacperczyk,2009,JFE,Sin Stock (selection criteria),1926,2006,2.0,0.3,Altro,other,likely,EW,1.0,
+skew1,"Xing, Zhang and Zhao",2010,JFQA,Volatility smirk near the money,1996,2005,2.19,0.64,Opzioni,optionrisk,likely,EW,1.0,0.2
+std_turn,"Chordia, Subra, Anshuman",2001,JFE,Share turnover volatility,1966,1995,3.74,,Scambi,liquidity,clear,EW,1.0,
+tang,Hahn and Lee,2009,JF,Tangibility,1973,2001,3.37,,Bilancio,asset composition,clear,EW,1.0,
+zerotrade12M,Liu,2006,JFE,Days with zero trades,1960,2003,4.4,0.846,Scambi,liquidity,clear,EW,1.0,0.1
+zerotrade1M,Liu,2006,JFE,Days with zero trades,1960,2003,3.46,0.56,Scambi,liquidity,clear,EW,12.0,0.1
+zerotrade6M,Liu,2006,JFE,Days with zero trades,1960,2003,4.06,0.806,Scambi,liquidity,clear,EW,1.0,0.1

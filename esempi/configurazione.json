@@ -1,0 +1,13 @@
+{
+  "soglia_t": 1.96,
+  "soglia_hlz": 3.0,
+  "q_fdr": 0.05,
+  "dsr_minimo": 0.95,
+  "costo_pesi_uguali": 0.25,
+  "costo_capitalizzazione": 0.10,
+  "inizio_portafoglio": 1990,
+  "inizio_estero": "1991-01",
+  "blocco": 12,
+  "repliche": 2000,
+  "seed": 7
+}
